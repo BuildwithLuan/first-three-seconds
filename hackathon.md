@@ -4,7 +4,7 @@
 - **Event:** Build Break
 - **What it does:** Shows a creator the second, and the spoken word, at which each viewer swiped away from their YouTube Short.
 - **Live app:** https://cheery-roadrunner-983.convex.site
-- **Repo:** none
+- **Repo:** https://github.com/BuildwithLuan/first-three-seconds
 - **Frontend:** Convex static hosting, same address
 - **Convex deployment:** cheery-roadrunner-983
 - **Components:** @convex-dev/rate-limiter, @convex-dev/static-hosting
@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** AssemblyAI speech-to-text, account default model
 - **Started:** 2026-12-29T09:12:48Z
-- **Last updated:** 2026-12-29T14:12:04Z
+- **Last updated:** 2026-12-29T14:20:15Z
 
 ## Partner evidence
 
@@ -24,7 +24,7 @@
 
 ## Log
 
-### 2026-12-29 - working tree
+### 2026-12-29 - 3b88762
 Started the app from an empty Vite and Convex project. A creator pastes a Shorts
 link, a mutation stores the test and schedules the ingest, and the creator
 screen shows status, title and every word grouped by second with a rule at three
@@ -75,8 +75,7 @@ outside this machine: Firecrawl found the audio, AssemblyAI returned 38 timed
 words in English, a viewer who left at 5.7 seconds was told the word they left
 on, and the creator's curve named the word under the cursor. Not done: the test
 with five to ten real viewers was dropped for this week, so every viewer so far
-is a browser driven by a script or a made-up one on the sample page. Timestamps come from file times
-because nothing is committed yet. Convex
+is a browser driven by a script or a made-up one on the sample page. Convex
 features: schema, indexes, query, mutation, action, scheduled functions,
 realtime queries, components (`convex/schema.ts`, `convex/tests.ts`,
 `convex/ingest.ts`, `convex/sessions.ts`, `convex/limits.ts`,
