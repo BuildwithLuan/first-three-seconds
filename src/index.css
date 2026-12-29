@@ -1,0 +1,488 @@
+:root {
+  color-scheme: light dark;
+  --ink: #14161a;
+  --paper: #fbfaf7;
+  --muted: #6b6f76;
+  --rule: #d9d6cf;
+  --mark: #d6331f;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+  /* Phones must not enlarge text on their own when the page is turned. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eceae4;
+    --paper: #121316;
+    --muted: #8d9098;
+    --rule: #2c2e34;
+    --mark: #ff6a55;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  /* Keeps clear of a notch or a rounded corner when held sideways. */
+  padding: 2.5rem max(1.25rem, env(safe-area-inset-right)) calc(4rem + env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+}
+
+.back {
+  margin: 2rem 0 0;
+}
+
+/* Anything tapped is at least a fingertip tall. */
+button,
+.share a {
+  min-height: 2.75rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 2.25rem 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+a {
+  color: inherit;
+}
+
+.lede {
+  margin: 0 0 1.75rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.muted {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0.9rem 0 0;
+  color: var(--mark);
+}
+
+.start {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.start input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.start input:focus-visible,
+.start button:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+.start button {
+  padding: 0.7rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.start button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.hook-words {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.timeline {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--rule);
+}
+
+.timeline th,
+.timeline td {
+  padding: 0.45rem 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.timeline thead th {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.timeline tbody tr {
+  color: var(--muted);
+}
+
+.timeline tbody tr.in-hook {
+  color: var(--ink);
+}
+
+.timeline th[scope='row'] {
+  width: 3.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline .num {
+  width: 4.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The 3-second line: the rule under the last row inside the hook. */
+.timeline tr.in-hook:has(+ tr:not(.in-hook)) > * {
+  border-bottom: 2px solid var(--mark);
+}
+
+/* A word at least one viewer left on. */
+.timeline mark {
+  color: var(--ink);
+  background: none;
+  border-bottom: 2px solid var(--mark);
+}
+
+/* ---- Creator: the one number, and the curve ---- */
+
+.hero {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.hero strong {
+  font-size: clamp(2.75rem, 14vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.counts {
+  margin: 0.75rem 0 0;
+}
+
+.chart {
+  margin: 0;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  grid-template-rows: 11rem 1.5rem;
+}
+
+.chart-y,
+.chart-end,
+.chart-x,
+.chart-plot {
+  position: relative;
+}
+
+.chart-y span,
+.chart-end span,
+.chart-x span {
+  position: absolute;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.chart-y span {
+  right: 0.5rem;
+  transform: translateY(-50%);
+}
+
+/* The one value named on the plot: where the line ends. */
+.chart-end span {
+  left: 0.5rem;
+  transform: translateY(-50%);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chart-x {
+  grid-column: 2;
+}
+
+.chart-x span {
+  top: 0.35rem;
+  transform: translateX(-50%);
+}
+
+.chart-plot {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.chart-plot:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 4px;
+}
+
+.chart-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-area {
+  fill: var(--ink);
+  opacity: 0.1;
+}
+
+/* Same red as the rule in the word table below: the end of the hook. */
+.chart-hook,
+.chart-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--mark);
+}
+
+.chart-cursor {
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--ink);
+}
+
+.chart-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-left: 2.75rem;
+}
+
+.chart-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: 0.6rem 0 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.chart-readout strong,
+.chart-readout q {
+  color: var(--ink);
+}
+
+/* Wide enough that the label swap to Stop does not move anything. */
+.chart-foot button {
+  flex: none;
+  min-width: 5rem;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* ---- Creator: viewer link ---- */
+
+.share {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.share input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  /* Under 16px an iPhone zooms the page when the field is tapped. */
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.share a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.25rem;
+}
+
+.share button {
+  min-width: 5rem;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.share input:focus-visible,
+.share a:focus-visible,
+.chart-foot button:focus-visible,
+.share button:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+/* ---- Viewer: one video, full height, nothing else ---- */
+
+/* A swipe up must not drag the page or pull the browser's refresh. */
+html:has(.stage) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f4f2ec;
+  background: #000;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.frame {
+  position: relative;
+  height: 100dvh;
+  max-width: 100vw;
+  aspect-ratio: 9 / 16;
+}
+
+.player,
+.player iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.swipe-layer {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skip {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  min-width: 4.5rem;
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #000;
+  background: #f4f2ec;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.skip:focus-visible {
+  outline: 2px solid #ff6a55;
+  outline-offset: 2px;
+}
+
+/* Sits above the bar YouTube draws along the bottom of its player. */
+.stage-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  pointer-events: none;
+  background: rgb(0 0 0 / 0.7);
+}
+
+.verdict {
+  padding: 0 1.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.verdict p {
+  margin: 0;
+}
+
+.verdict .stage-note {
+  position: static;
+  background: none;
+}
+
+.verdict-time {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
