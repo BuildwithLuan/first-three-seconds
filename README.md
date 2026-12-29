@@ -83,7 +83,12 @@ runs, but shows exit times only, with no words.
 
 Error reporting is off until it is given a Sentry DSN: `VITE_SENTRY_DSN` at
 build time for the browser, `npx convex env set SENTRY_DSN <dsn>` for failed
-ingests. The creator link's secret key is removed from everything sent.
+ingests. The live deployment has both set. The creator link's secret key is
+removed from everything sent.
+
+Sentry works out a city and country from the sender's address on its own side.
+The live project stores neither: "Prevent Storing of IP Addresses" is on, and an
+advanced data scrubbing rule removes `user.geo.**`.
 
 `FIRECRAWL_API_KEY` is optional. Without it Firecrawl answers on its keyless
 tier, which has a lower rate limit. See `.env.example` for the full list.
